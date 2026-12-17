@@ -1,0 +1,44 @@
+# Digital Helper permission manifest (sample)
+# Plain language first. If a staff member cannot read this file and say
+# what the helper is allowed to do, the manifest is not finished.
+
+helper:
+  name: Intake Triage Helper
+  purpose: Sorts new inquiries from the website form and shared inbox into
+    categories and drafts a first reply for a staff member to review.
+  version: 0.1.0
+
+owners:
+  primary: Program Manager            # role, not a person's name
+  backup: Operations Lead             # every helper has a backup human owner
+
+can_read:
+  - New messages in the shared intake inbox
+  - Submissions from the website contact form
+
+can_write:
+  - Labels on intake messages (for example "housing", "jobs", "volunteer")
+  - Draft replies saved for review
+
+can_send:
+  - Nothing. Every reply waits for a person to review and send it.
+
+must_never:
+  - Delete any message
+  - Send email, texts, or payments
+  - Share personal details outside the organization
+  - Store health, immigration, or financial details in its notes
+
+model:
+  provider: swappable                  # any model the organization chooses
+  runs_on: self-hosted or approved cloud workflow tool
+
+audit:
+  log: Every action is written to a log the owners can read
+  weekly_check: Owner reviews 10 random sorted messages and marks right or wrong
+  stop_switch: Either owner can turn the helper off at any time
+
+handoff_check:
+  - A new staff member can find this file
+  - They can explain, in their own words, what the helper may and may not do
+  - They can turn the helper off and back on without outside help
