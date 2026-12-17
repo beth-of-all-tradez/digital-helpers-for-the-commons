@@ -1,0 +1,41 @@
+# Digital Helper permission manifest (sample)
+
+helper:
+  name: Funder Reporting Helper
+  purpose: Pulls program numbers the organization already tracks and drafts
+    the narrative and numbers section of a grant report for staff to edit.
+  version: 0.1.0
+
+owners:
+  primary: Development Director
+  backup: Executive Director
+
+can_read:
+  - The program tracking sheet the organization chooses
+  - Past reports saved in the shared reports folder
+  - The funder's report template
+
+can_write:
+  - A new draft report in the reports folder, marked DRAFT
+
+can_send:
+  - Nothing. A person reviews, signs off, and submits every report.
+
+must_never:
+  - Change numbers in the tracking sheet
+  - Invent outcomes, quotes, or participant stories
+  - Include names or personal details of program participants
+  - Submit anything to a funder portal
+
+model:
+  provider: swappable
+  runs_on: self-hosted or approved cloud workflow tool
+
+audit:
+  log: Every source the draft used is listed at the end of the draft
+  weekly_check: Owner compares three numbers in the draft against the sheet
+  stop_switch: Either owner can turn the helper off at any time
+
+handoff_check:
+  - A new staff member can explain where each number in the draft came from
+  - They can run the helper for a new report without outside help

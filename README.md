@@ -17,15 +17,23 @@ This kit is built so the person who inherits the tool can run it, check it, and 
 3. **An audit log and test checklist** a non-technical staff member can run.
 4. **A handoff check** that shows someone inside the organization can run it without outside help.
 
-## Status
+## What is here now
 
-Early. The first file here is a sample permission manifest: [`manifests/intake-triage.example.yaml`](manifests/intake-triage.example.yaml).
+| File | What it is |
+|------|------------|
+| [`manifests/intake-triage.example.yaml`](manifests/intake-triage.example.yaml) | Sample permission manifest for an intake triage helper |
+| [`manifests/funder-reporting.example.yaml`](manifests/funder-reporting.example.yaml) | Sample permission manifest for a funder reporting helper |
+| [`checklists/weekly-audit.md`](checklists/weekly-audit.md) | 15-minute weekly check a non-technical owner can run |
+| [`checklists/handoff-check.md`](checklists/handoff-check.md) | What a staff member must be able to do before a helper is handed off |
+| [`ROADMAP.md`](ROADMAP.md) | The 12-month plan and how success is measured |
 
 Planned first helpers:
 - Intake triage
 - Funder reporting
 - Email drafts in a staff member's own voice
 - Volunteer and event follow-up
+
+Status: early. Working helper workflows will be added as they are exported from live builds, with all keys and private data removed.
 
 ## Who builds this
 
